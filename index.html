@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ASTEC 2026 — 𝑨𝒍 𝑯𝒊𝒌𝒎𝒂𝒉 𝑺𝒑𝒐𝒓𝒕, 𝑻𝒆𝒄𝒉𝒏𝒐𝒍𝒐𝒈𝒚, 𝒂𝒏𝒅 𝑬𝒅𝒖𝒄𝒂𝒕𝒊𝒐𝒏 𝑪𝒐𝒎𝒑𝒆𝒕𝒊𝒕𝒊𝒐n</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --cream:  #eadfc6;
+  --yellow: #f2e156;
+  --lime:   #dae298;
+  --gold:   #f9b737;
+  --sky:    #9ab7ee;
+  --sage:   #587c64;
+  --sage-l: #7a9e88;
+  --navy:   #132e57;
+  --navy2:  #1e3f6e;
+  --stone:  #c8bfa8;
+  --parchment: #f8f2e6;
+  --parchment2:#fffef8;
+  --moss:   #3d5c47;
+  --bg:         #f8f3e9;
+  --bg2:        #f0ead9;
+  --bg3:        #e8e0cc;
+  --surface:    rgba(255,255,255,0.72);
+  --surface2:   rgba(255,255,255,0.5);
+  --glass:      rgba(255,255,255,0.6);
+  --border:     rgba(88,124,100,0.18);
+  --border2:    rgba(88,124,100,0.32);
+  --text:       #2c2416;
+  --text2:      #4a3f2c;
+  --muted:      #7a6e58;
+  --muted2:     #a09278;
+  --cat-edu-bg: #eef4e8;
+  --cat-edu-acc:#dae298;
+  --cat-edu-txt:#3d5c47;
+  --cat-spo-bg: #e8f0fa;
+  --cat-spo-acc:#9ab7ee;
+  --cat-spo-txt:#1e3f6e;
+  --cat-tec-bg: #fdf5de;
+  --cat-tec-acc:#f9b737;
+  --cat-tec-txt:#6b4c00;
+  --ff-display: 'Cormorant Garamond', serif;
+  --ff-serif:   'Instrument Serif', serif;
+  --ff-body:    'Outfit', sans-serif;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --r:    14px;
+  --r2:   24px;
+  --r3:   36px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--ff-body);
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+  transition:background 0.8s var(--ease);
+}
+
+/* CURSOR */
+#cursor{
+  position:fixed;width:10px;height:10px;
+  background:var(--sage);border-radius:50%;
+  pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,background .3s;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1.5px solid var(--sage-l);border-radius:50%;
+  pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:left .1s var(--ease),top .1s var(--ease),
+             width .3s,height .3s,border-color .4s;
+  opacity:.5;
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--sage-l);border-radius:99px}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 52px;
+  transition:all .5s var(--ease);
+}
+nav.solid{
+  background:rgba(248,243,233,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:14px 52px;
+  box-shadow:0 2px 20px rgba(88,124,100,.08);
+}
+.nav-logo-img{
+  height:74px;width:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 2px 8px rgba(88,124,100,.2));
+  transition:height .4s;
+}
+nav.solid .nav-logo-img{height:86px}
+.nav-logo-fallback{
+  font-family:var(--ff-display);font-size:26px;font-weight:700;
+  color:var(--moss);letter-spacing:.06em;
+}
+.nav-logo-fallback span{color:var(--gold)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  font-family:var(--ff-body);font-size:13px;font-weight:500;
+  color:var(--muted);letter-spacing:.04em;text-decoration:none;
+  transition:color .3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;right:0;height:1.5px;
+  background:var(--sage);border-radius:2px;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .35s var(--ease);
+}
+.nav-links a:hover{color:var(--moss)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  font-family:var(--ff-body);font-size:13px;font-weight:600;
+  background:var(--moss);color:var(--cream);
+  border:none;padding:11px 26px;border-radius:99px;
+  cursor:pointer;letter-spacing:.04em;
+  transition:all .3s var(--ease);
+  box-shadow:0 4px 16px rgba(61,92,71,.25);
+}
+.nav-cta:hover{background:var(--sage);transform:translateY(-2px);box-shadow:0 8px 24px rgba(61,92,71,.35)}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.ham span{display:block;width:22px;height:2px;background:var(--moss);border-radius:2px;transition:all .3s}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding:120px 24px 80px;
+  text-align:center;
+}
+.hero-bg-layer{position:absolute;inset:0;pointer-events:none;}
+.hbl-base{
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(218,226,152,.55) 0%,transparent 65%),
+    radial-gradient(ellipse 70% 50% at 10% 100%,  rgba(88,124,100,.22) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 80%,   rgba(154,183,238,.25) 0%,transparent 60%),
+    linear-gradient(180deg,#eef5e8 0%,#f5f0e3 50%,#f8f3e9 100%);
+}
+#hero-orbs{position:absolute;inset:0;pointer-events:none}
+.hero-logo-wrap{
+  position:relative;z-index:3;
+  display:flex;flex-direction:column;
+  align-items:center;gap:10px;
+  margin-bottom:32px;
+}
+.hero-logo-png{
+  max-width:1080px;max-height:300px;
+  width:auto;height:auto;
+  object-fit:contain;
+  opacity:0;
+  animation:logoIn 1.2s var(--ease) .2s forwards;
+  filter:drop-shadow(0 8px 32px rgba(88,124,100,.25));
+  position:relative;z-index:4;
+}
+@keyframes logoIn{
+  0%{opacity:0;transform:scale(.75) translateY(20px)}
+  60%{transform:scale(1.04) translateY(-4px)}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+.hero-logo-text{
+  font-family:var(--ff-display);
+  font-size:clamp(80px,14vw,160px);
+  font-weight:700;line-height:.9;
+  letter-spacing:.01em;
+  background:linear-gradient(135deg,var(--moss) 0%,var(--sage) 35%,var(--gold) 70%,var(--yellow) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  opacity:0;animation:logoIn 1.2s var(--ease) .2s forwards;
+  filter:drop-shadow(0 4px 24px rgba(88,124,100,.2));
+}
+.hero-eyebrow{
+  font-family:var(--ff-body);font-size:12px;
+  letter-spacing:.3em;text-transform:uppercase;
+  color:var(--sage-l);
+  opacity:0;animation:fadeUp .8s var(--ease) .9s forwards;
+}
+.hero-ring{
+  position:absolute;border-radius:50%;border:1px solid;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  left:50%;top:50%;
+}
+.hr1{width:300px;height:300px;border-color:rgba(88,124,100,.1);animation:spin-r 18s linear infinite}
+.hr2{width:420px;height:420px;border-color:rgba(249,183,55,.12);animation:spin-r 28s linear infinite reverse}
+.hr3{width:540px;height:540px;border-color:rgba(218,226,152,.08);animation:spin-r 40s linear infinite}
+@keyframes spin-r{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-dot{
+  position:absolute;border-radius:50%;
+  background:var(--sage);opacity:.2;
+  animation:twinkle ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.1;transform:scale(.7)}to{opacity:.5;transform:scale(1.2)}}
+.hero-tagline{
+  position:relative;z-index:3;
+  font-family:var(--ff-display);
+  font-size:clamp(20px,3.5vw,38px);
+  font-style:italic;
+  color:var(--text2);
+  max-width:680px;line-height:1.45;
+  margin-bottom:16px;
+  opacity:0;animation:fadeUp .9s var(--ease) 1.1s forwards;
+}
+.hero-tagline b{font-style:normal;color:var(--moss);font-weight:700}
+.hero-desc{
+  position:relative;z-index:3;
+  font-size:16px;color:var(--muted);
+  max-width:520px;line-height:1.9;
+  margin-bottom:40px;
+  opacity:0;animation:fadeUp .9s var(--ease) 1.3s forwards;
+}
+.hero-btns{
+  position:relative;z-index:3;
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fadeUp .9s var(--ease) 1.5s forwards;
+  margin-bottom:56px;
+}
+.btn-primary{
+  font-family:var(--ff-body);font-size:14px;font-weight:600;
+  background:var(--moss);color:var(--cream);
+  border:none;padding:16px 38px;border-radius:99px;
+  cursor:pointer;letter-spacing:.03em;
+  transition:all .35s var(--ease);
+  box-shadow:0 6px 20px rgba(61,92,71,.3);
+  position:relative;overflow:hidden;
+}
+.btn-primary:hover{background:var(--sage);transform:translateY(-3px);box-shadow:0 12px 32px rgba(61,92,71,.4)}
+.btn-secondary{
+  font-family:var(--ff-body);font-size:14px;font-weight:600;
+  background:transparent;color:var(--moss);
+  border:1.5px solid var(--border2);
+  padding:16px 38px;border-radius:99px;cursor:pointer;
+  transition:all .35s var(--ease);
+}
+.btn-secondary:hover{background:rgba(88,124,100,.08);border-color:var(--sage);transform:translateY(-3px)}
+.hero-stats{
+  position:relative;z-index:3;
+  display:flex;gap:0;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  backdrop-filter:blur(12px);
+  overflow:hidden;
+  box-shadow:0 4px 24px rgba(88,124,100,.1);
+  opacity:0;animation:fadeUp .9s var(--ease) 1.7s forwards;
+}
+.hs-item{padding:20px 36px;text-align:center;position:relative;}
+.hs-item+.hs-item::before{
+  content:'';position:absolute;left:0;top:20%;bottom:20%;
+  width:1px;background:var(--border);
+}
+.hs-num{
+  font-family:var(--ff-display);font-size:34px;font-weight:700;
+  color:var(--moss);line-height:1;margin-bottom:4px;
+}
+.hs-label{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.hero-scroll{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--muted2);font-size:11px;letter-spacing:.15em;
+  opacity:0;animation:fadeUp 1s 2s forwards;
+}
+.scroll-pill{
+  width:24px;height:38px;border:1.5px solid var(--border2);
+  border-radius:12px;display:flex;justify-content:center;padding-top:6px;
+}
+.scroll-bead{
+  width:4px;height:8px;background:var(--sage);border-radius:99px;
+  animation:bead 2s ease-in-out infinite;
+}
+@keyframes bead{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(12px);opacity:.2}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* SHARED SECTION */
+section{padding:112px 0;position:relative}
+.container{max-width:1160px;margin:0 auto;padding:0 36px}
+.sec-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--ff-body);font-size:11px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--sage);background:rgba(88,124,100,.1);
+  border:1px solid rgba(88,124,100,.22);
+  padding:5px 16px;border-radius:99px;margin-bottom:20px;
+}
+.sec-pill::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--sage);animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.sec-title{
+  font-family:var(--ff-display);
+  font-size:clamp(38px,5.5vw,64px);
+  font-weight:600;line-height:1.08;
+  color:var(--text);margin-bottom:18px;
+}
+.sec-title em{font-style:italic;color:var(--sage)}
+.sec-title.c{text-align:center}
+.sec-sub{
+  font-size:16px;color:var(--muted);line-height:1.85;
+  max-width:560px;
+}
+.sec-sub.c{text-align:center;margin:0 auto}
+.divline{
+  width:48px;height:3px;
+  background:linear-gradient(90deg,var(--sage),var(--lime));
+  border-radius:99px;margin-bottom:28px;
+}
+.divline.c{margin:0 auto 28px}
+
+/* MISSION */
+#mission{
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  overflow:hidden;
+}
+.mission-center{text-align:center;margin-bottom:72px}
+.mission-center .sec-sub{margin:0 auto}
+.mission-pillars{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin-bottom:72px;
+}
+.mp-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  padding:40px 28px;
+  text-align:center;
+  position:relative;overflow:hidden;
+  cursor:default;
+  transition:all .5s var(--ease);
+}
+.mp-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 0%,rgba(218,226,152,.25) 100%);
+  opacity:0;transition:opacity .5s;
+}
+.mp-card:hover{transform:translateY(-8px);box-shadow:0 20px 48px rgba(88,124,100,.15);border-color:var(--border2)}
+.mp-card:hover::before{opacity:1}
+.mp-num{
+  font-family:var(--ff-display);font-size:11px;font-weight:600;
+  letter-spacing:.2em;color:var(--muted2);text-transform:uppercase;
+  margin-bottom:16px;
+}
+.mp-icon-wrap{
+  width:80px;height:80px;border-radius:50%;
+  margin:0 auto 20px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;
+  position:relative;
+  transition:transform .5s var(--ease);
+}
+.mp-card:hover .mp-icon-wrap{transform:scale(1.15) rotate(-5deg)}
+.mp-icon-wrap.g{background:rgba(249,183,55,.15);border:2px solid rgba(249,183,55,.3)}
+.mp-icon-wrap.l{background:rgba(218,226,152,.2);border:2px solid rgba(218,226,152,.4)}
+.mp-icon-wrap.s{background:rgba(154,183,238,.15);border:2px solid rgba(154,183,238,.3)}
+.mp-title{
+  font-family:var(--ff-display);font-size:24px;font-weight:600;
+  color:var(--text);margin-bottom:12px;
+}
+.mp-desc{font-size:14px;color:var(--muted);line-height:1.8}
+.mission-values{
+  display:flex;align-items:center;justify-content:center;
+  gap:0;overflow:hidden;position:relative;
+}
+.values-track{
+  display:flex;gap:32px;
+  animation:ticker 18s linear infinite;
+  white-space:nowrap;
+}
+.values-track:hover{animation-play-state:paused}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.val-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:99px;padding:10px 20px;
+  font-size:13px;font-weight:500;color:var(--text2);
+  white-space:nowrap;
+  transition:all .3s;
+}
+.val-chip:hover{background:rgba(88,124,100,.1);border-color:var(--border2)}
+.val-chip span{font-size:16px}
+.mission-quote{
+  text-align:center;margin-top:64px;
+  position:relative;
+}
+.mission-quote blockquote{
+  font-family:var(--ff-display);
+  font-size:clamp(22px,3.5vw,40px);
+  font-style:italic;font-weight:400;
+  color:var(--sage);line-height:1.45;
+  max-width:740px;margin:0 auto;
+  position:relative;z-index:2;
+}
+.mission-quote blockquote::before,
+.mission-quote blockquote::after{
+  content:'"';font-size:5em;color:rgba(88,124,100,.1);
+  font-family:var(--ff-display);
+  position:absolute;line-height:.8;
+}
+.mission-quote blockquote::before{left:-20px;top:-10px}
+.mission-quote blockquote::after{content:'"';right:-20px;bottom:-30px}
+.mission-quote cite{
+  display:block;margin-top:16px;
+  font-family:var(--ff-body);font-size:13px;font-weight:600;
+  color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;
+  font-style:normal;
+}
+
+/* CATEGORIES */
+#categories{
+  position:relative;
+  transition:background 0.9s var(--ease);
+}
+#categories.edu{background:linear-gradient(180deg,var(--cat-edu-bg) 0%,var(--bg2) 100%)}
+#categories.spo{background:linear-gradient(180deg,var(--cat-spo-bg) 0%,var(--bg2) 100%)}
+#categories.tec{background:linear-gradient(180deg,var(--cat-tec-bg) 0%,var(--bg2) 100%)}
+.cat-blob{
+  position:absolute;border-radius:50%;filter:blur(120px);
+  pointer-events:none;transition:all 1s var(--ease);
+  opacity:.35;
+}
+.cat-blob-1{width:500px;height:400px;top:-100px;right:-100px}
+.cat-blob-2{width:400px;height:400px;bottom:-80px;left:-60px}
+.cat-tabs{
+  display:flex;gap:10px;justify-content:center;
+  margin-bottom:52px;flex-wrap:wrap;
+}
+.cat-tab{
+  font-family:var(--ff-body);font-size:14px;font-weight:600;
+  padding:13px 30px;border-radius:99px;
+  border:1.5px solid var(--border2);
+  background:var(--surface);color:var(--muted);
+  cursor:pointer;transition:all .4s var(--ease);
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 2px 8px rgba(88,124,100,.05);
+}
+.cat-tab:hover{color:var(--text);border-color:var(--sage-l);transform:translateY(-2px)}
+.cat-tab.active{
+  border-color:transparent;
+  box-shadow:0 8px 28px rgba(0,0,0,.12);
+  transform:translateY(-2px);
+}
+.cat-tab.edu.active{background:var(--lime);color:var(--moss)}
+.cat-tab.spo.active{background:var(--sky);color:var(--navy)}
+.cat-tab.tec.active{background:var(--gold);color:#5a3200}
+.cat-panel{display:none}
+.cat-panel.active{display:block;animation:panelSlide .6s var(--ease) forwards}
+@keyframes panelSlide{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.cat-header{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  flex-wrap:wrap;gap:24px;
+  padding:36px 40px;
+  border-radius:var(--r3);
+  margin-bottom:32px;
+  border:1px solid transparent;
+  transition:background .6s var(--ease),border-color .6s var(--ease);
+}
+#categories.edu .cat-header{background:rgba(218,226,152,.25);border-color:rgba(218,226,152,.5)}
+#categories.spo .cat-header{background:rgba(154,183,238,.2);border-color:rgba(154,183,238,.4)}
+#categories.tec .cat-header{background:rgba(249,183,55,.15);border-color:rgba(249,183,55,.35)}
+.cat-hdr-title{
+  font-family:var(--ff-display);
+  font-size:clamp(26px,3.5vw,44px);
+  font-weight:600;color:var(--text);margin-bottom:8px;
+}
+.cat-hdr-desc{font-size:15px;color:var(--muted);max-width:480px;line-height:1.75}
+.cat-emoji-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.cat-emoji-big{
+  font-size:64px;
+  animation:float-em 3.5s ease-in-out infinite;
+  filter:drop-shadow(0 8px 16px rgba(88,124,100,.2));
+}
+@keyframes float-em{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.btn-dl{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--ff-body);font-size:12px;font-weight:700;
+  letter-spacing:.06em;
+  color:var(--cream);
+  border:none;padding:12px 22px;border-radius:99px;
+  cursor:pointer;
+  transition:all .35s var(--ease);
+  text-decoration:none;position:relative;overflow:hidden;
+}
+.btn-dl.edu-dl{background:var(--sage)}
+.btn-dl.spo-dl{background:var(--navy2)}
+.btn-dl.tec-dl{background:var(--gold);color:#3a2000}
+.btn-dl:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.btn-dl svg{width:14px;height:14px;flex-shrink:0}
+.btn-dl::after{
+  content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+  transition:left .6s;
+}
+.btn-dl:hover::after{left:160%}
+
+/* BRANCH CARDS — IMAGE VERSION */
+.branch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.branch-card{
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:var(--r2);
+  padding:0;
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:all .45s var(--ease);
+}
+#panel-edukasi .branch-card:hover{
+  background:rgba(218,226,152,.35);
+  border-color:rgba(218,226,152,.7);
+  transform:translateY(-5px);
+  box-shadow:0 16px 40px rgba(88,124,100,.18);
+}
+#panel-sport .branch-card:hover{
+  background:rgba(154,183,238,.25);
+  border-color:rgba(154,183,238,.6);
+  transform:translateY(-5px);
+  box-shadow:0 16px 40px rgba(30,63,110,.15);
+}
+#panel-tech .branch-card:hover{
+  background:rgba(249,183,55,.2);
+  border-color:rgba(249,183,55,.5);
+  transform:translateY(-5px);
+  box-shadow:0 16px 40px rgba(249,183,55,.2);
+}
+.branch-card.selected{border-width:2px;transform:translateY(-5px);}
+#panel-edukasi .branch-card.selected{border-color:var(--sage);background:rgba(218,226,152,.3)}
+#panel-sport   .branch-card.selected{border-color:var(--sky);background:rgba(154,183,238,.2)}
+#panel-tech    .branch-card.selected{border-color:var(--gold);background:rgba(249,183,55,.18)}
+
+/* --- IMAGE WRAP --- */
+.bc-img-wrap{
+  width:100%;height:160px;
+  overflow:hidden;
+  border-radius:var(--r2) var(--r2) 0 0;
+  position:relative;
+  background:var(--bg3);
+  flex-shrink:0;
+}
+.bc-img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .5s var(--ease);
+}
+.branch-card:hover .bc-img{transform:scale(1.07)}
+/* placeholder shown when no image / error */
+.bc-placeholder{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:8px;
+  background:var(--bg3);
+  color:var(--muted2);
+}
+.bc-placeholder-icon{
+  width:48px;height:48px;
+  border:2px dashed var(--border2);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  opacity:.6;
+}
+.bc-placeholder-txt{font-size:11px;letter-spacing:.06em;opacity:.6}
+
+/* card body */
+.bc-body{padding:22px 20px 20px;}
+.branch-check{
+  position:absolute;top:14px;right:14px;
+  width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;
+  opacity:0;transform:scale(0);
+  transition:all .3s var(--ease);
+  z-index:5;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+#panel-edukasi .branch-card.selected .branch-check{opacity:1;transform:scale(1);background:var(--sage);color:#fff}
+#panel-sport   .branch-card.selected .branch-check{opacity:1;transform:scale(1);background:var(--navy2);color:#fff}
+#panel-tech    .branch-card.selected .branch-check{opacity:1;transform:scale(1);background:var(--gold);color:#3a2000}
+.bc-num{font-size:10px;font-weight:700;letter-spacing:.15em;color:var(--muted2);margin-bottom:8px}
+.bc-name{
+  font-family:var(--ff-display);font-size:21px;font-weight:600;
+  color:var(--text);margin-bottom:5px;
+}
+.bc-desc{font-size:13px;color:var(--muted);line-height:1.7}
+.bc-hover-label{
+  position:absolute;bottom:14px;right:16px;
+  font-size:11px;font-weight:700;letter-spacing:.06em;
+  padding:4px 10px;border-radius:99px;
+  opacity:0;transform:translateY(6px);
+  transition:all .3s var(--ease);
+}
+#panel-edukasi .branch-card:hover .bc-hover-label{opacity:1;transform:translateY(0);background:var(--lime);color:var(--moss)}
+#panel-sport   .branch-card:hover .bc-hover-label{opacity:1;transform:translateY(0);background:var(--sky);color:var(--navy)}
+#panel-tech    .branch-card:hover .bc-hover-label{opacity:1;transform:translateY(0);background:var(--gold);color:#3a2000}
+
+/* FAQ */
+#faq{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg3) 100%);}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.faq-intro{position:sticky;top:120px}
+.faq-list{display:flex;flex-direction:column;gap:12px}
+.faq-item{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  transition:border-color .3s,box-shadow .3s;
+}
+.faq-item:hover{border-color:var(--border2);box-shadow:0 4px 16px rgba(88,124,100,.08)}
+.faq-q{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px 22px;cursor:pointer;
+  font-family:var(--ff-body);font-size:15px;font-weight:600;
+  color:var(--text);
+  list-style:none;
+}
+.faq-q::-webkit-details-marker{display:none}
+.faq-q::after{
+  content:'+';font-size:22px;font-weight:300;
+  color:var(--sage);flex-shrink:0;
+  transition:transform .3s var(--ease);
+}
+details[open] .faq-q::after{transform:rotate(45deg)}
+.faq-a{padding:0 22px 18px;font-size:14px;color:var(--muted);line-height:1.8;}
+
+/* SUPPORTERS */
+#supporters{background:var(--bg);padding:80px 0;}
+.supporters-track-wrap{overflow:hidden;position:relative;margin-top:40px;}
+.supporters-track-wrap::before,
+.supporters-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;}
+.supporters-track-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.supporters-track-wrap::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.supporters-track{display:flex;gap:32px;animation:s-ticker 22s linear infinite}
+.supporters-track:hover{animation-play-state:paused}
+@keyframes s-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sup-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:16px 32px;
+  font-family:var(--ff-display);font-size:18px;font-weight:600;
+  color:var(--muted);white-space:nowrap;
+  min-width:160px;
+  transition:all .3s;
+}
+.sup-badge:hover{color:var(--sage);border-color:var(--border2);transform:scale(1.04)}
+
+/* REGISTRATION */
+#register{background:linear-gradient(180deg,var(--bg3) 0%,var(--bg) 100%);}
+.reg-layout{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start;}
+.reg-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r3);
+  padding:52px;
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 40px rgba(88,124,100,.08);
+}
+.reg-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--sage),var(--lime),var(--gold),var(--sky));
+}
+.s-dots{display:flex;gap:8px;margin-bottom:36px}
+.s-dot{height:4px;flex:1;border-radius:99px;background:var(--bg3);transition:background .5s}
+.s-dot.done{background:var(--lime)}
+.s-dot.cur{background:linear-gradient(90deg,var(--sage),var(--lime))}
+.form-step{display:none}
+.form-step.active{display:block;animation:fadeUp .5s var(--ease)}
+.stp-title{font-family:var(--ff-display);font-size:30px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.stp-sub{font-size:13px;color:var(--muted);margin-bottom:28px}
+.fg-grid{display:grid;gap:16px}
+.fg-grid.two{grid-template-columns:1fr 1fr}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sage)}
+.fg input,.fg select,.fg textarea{
+  background:var(--bg2);
+  border:1.5px solid var(--border);
+  border-radius:10px;padding:12px 15px;
+  font-family:var(--ff-body);font-size:14px;
+  color:var(--text);outline:none;
+  transition:all .35s var(--ease);width:100%;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  border-color:var(--sage);
+  background:var(--parchment2);
+  box-shadow:0 0 0 3px rgba(88,124,100,.12);
+}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--muted2)}
+.fg select{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23587c64' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;
+}
+.fg select:focus{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M11 7L6 2 1 7' stroke='%23587c64' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.select-wrap{position:relative}
+.select-wrap::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--sage),var(--lime));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s var(--ease);border-radius:0 0 10px 10px;
+}
+.select-wrap:focus-within::after{transform:scaleX(1)}
+.fg select:focus{animation:select-pop .3s var(--ease)}
+@keyframes select-pop{0%{transform:scaleY(.98)}50%{transform:scaleY(1.01)}100%{transform:scaleY(1)}}
+.mem-block{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:16px;}
+.mem-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;letter-spacing:.1em;
+  padding:4px 12px;border-radius:99px;margin-bottom:14px;
+}
+.mem-tag.chief{background:rgba(249,183,55,.2);color:#6b4c00;border:1px solid rgba(249,183,55,.4)}
+.mem-tag.member{background:rgba(88,124,100,.12);color:var(--moss);border:1px solid rgba(88,124,100,.25)}
+.mem-tag.guru{background:rgba(154,183,238,.2);color:var(--navy);border:1px solid rgba(154,183,238,.4)}
+.mem-tag.payment{background:rgba(242,225,86,.2);color:#5a4800;border:1px solid rgba(242,225,86,.5)}
+.upl-zone{
+  border:2px dashed var(--border2);border-radius:10px;
+  padding:18px;text-align:center;cursor:pointer;
+  transition:all .35s var(--ease);position:relative;background:var(--bg);
+}
+.upl-zone:hover{border-color:var(--sage);background:rgba(88,124,100,.04)}
+.upl-zone.has-file{border-style:solid;border-color:var(--sage-l);background:rgba(218,226,152,.15)}
+.upl-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upl-icon{font-size:24px;margin-bottom:4px}
+.upl-txt{font-size:13px;color:var(--muted)}
+.upl-name{font-size:12px;color:var(--sage);font-weight:600;margin-top:4px;display:none}
+.upl-zone.has-file .upl-name{display:block}
+.form-nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;gap:10px}
+.btn-back{
+  font-family:var(--ff-body);font-size:13px;font-weight:600;
+  background:transparent;color:var(--muted);
+  border:1.5px solid var(--border);padding:12px 22px;
+  border-radius:99px;cursor:pointer;transition:all .3s;
+}
+.btn-back:hover{border-color:var(--border2);color:var(--text)}
+.btn-nxt{
+  font-family:var(--ff-body);font-size:14px;font-weight:700;
+  background:var(--moss);color:var(--cream);
+  border:none;padding:14px 34px;border-radius:99px;
+  cursor:pointer;flex:1;max-width:250px;
+  transition:all .35s var(--ease);
+  box-shadow:0 4px 16px rgba(61,92,71,.25);
+  position:relative;overflow:hidden;
+}
+.btn-nxt:hover{background:var(--sage);transform:translateY(-2px);box-shadow:0 10px 28px rgba(61,92,71,.35)}
+.btn-nxt::after{
+  content:'';position:absolute;top:0;left:-100%;width:40%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+  animation:btn-shim 3s ease 2s infinite;
+}
+@keyframes btn-shim{0%,100%{left:-100%}50%{left:160%}}
+.success-panel{
+  display:none;flex-direction:column;align-items:center;
+  text-align:center;padding:48px 20px;gap:18px;
+}
+.success-panel.show{display:flex;animation:fadeUp .6s var(--ease)}
+.success-emoji{font-size:72px;animation:pop .5s var(--ease)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.success-panel h3{font-family:var(--ff-display);font-size:36px;color:var(--moss);}
+.success-panel p{font-size:15px;color:var(--muted);max-width:400px;line-height:1.8}
+.reg-sidebar{position:sticky;top:100px;display:flex;flex-direction:column;gap:18px}
+.sb-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:22px;
+  transition:box-shadow .3s;
+}
+.sb-card:hover{box-shadow:0 6px 24px rgba(88,124,100,.1)}
+.sb-card h4{
+  font-family:var(--ff-display);font-size:18px;font-weight:600;
+  color:var(--text);margin-bottom:14px;
+  padding-bottom:10px;border-bottom:1px solid var(--border);
+}
+.fee-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:7px 0;font-size:13px;color:var(--muted);
+  border-bottom:1px solid rgba(88,124,100,.06);
+}
+.fee-row span:last-child{font-family:var(--ff-display);font-size:15px;font-weight:700;color:var(--sage);}
+.tl-row{display:flex;gap:12px;padding:8px 0;font-size:13px;color:var(--muted)}
+.tl-pip{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px;background:var(--border);}
+.tl-pip.on{background:var(--sage);box-shadow:0 0 0 3px rgba(88,124,100,.2)}
+.tl-row b{color:var(--text2);display:block;font-size:13px;font-weight:600}
+
+/* FOOTER */
+footer{background:var(--moss);color:var(--cream);padding:60px 36px 40px;}
+.footer-inner{
+  max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:48px;margin-bottom:40px;
+}
+.ft-logo{font-family:var(--ff-display);font-size:36px;font-weight:700;color:var(--cream);letter-spacing:.05em;margin-bottom:12px;}
+.ft-logo span{color:var(--gold)}
+.ft-desc{font-size:14px;color:rgba(234,223,198,.7);line-height:1.8}
+.ft-h{font-family:var(--ff-display);font-size:17px;font-weight:600;margin-bottom:14px;color:var(--cream)}
+.ft-links{display:flex;flex-direction:column;gap:10px}
+.ft-links a{font-size:14px;color:rgba(234,223,198,.65);text-decoration:none;transition:color .3s}
+.ft-links a:hover{color:var(--gold)}
+.ft-copy{text-align:center;font-size:13px;color:rgba(234,223,198,.45);padding-top:24px;border-top:1px solid rgba(234,223,198,.15);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal.v{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-32px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal-l.v{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(32px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal-r.v{opacity:1;transform:translateX(0)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .reg-layout{grid-template-columns:1fr}
+  .reg-sidebar{position:static}
+  .mission-pillars{grid-template-columns:1fr 1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  nav.solid{padding:10px 20px}
+  .nav-links,.nav-cta{display:none}
+  .ham{display:flex}
+  .mission-pillars{grid-template-columns:1fr}
+  .fg-grid.two{grid-template-columns:1fr}
+  .reg-card{padding:28px 20px}
+  section{padding:80px 0}
+  .footer-inner{grid-template-columns:1fr;gap:32px}
+  .cat-tab{padding:10px 18px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <img src="https://media.discordapp.net/attachments/915439911845371905/1495061477122511011/logo_astec.png?ex=69e4e001&is=69e38e81&hm=fc7e7b42c341b373165c9d764a7ba6d123ba587a6d4ef4dee4c0ab97d76f0732&=&format=webp&quality=lossless&width=1335&height=668" alt="ASTEC" class="nav-logo-img"
+       onerror="this.style.display='none';document.getElementById('nav-logo-fb').style.display='block'"/>
+  <div class="nav-logo-fallback" id="nav-logo-fb" style="display:none">ASTEC<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#mission">Misi</a></li>
+    <li><a href="#categories">Kategori</a></li>
+    <li><a href="#faq">Info</a></li>
+    <li><a href="#register">Daftar</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollTo('register')">Daftar Sekarang</button>
+  <button class="ham" id="ham" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-layer hbl-base"></div>
+  <canvas id="hero-orbs"></canvas>
+  <div id="const-dots"></div>
+  <div class="hero-ring hr1"></div>
+  <div class="hero-ring hr2"></div>
+  <div class="hero-ring hr3"></div>
+  <div class="hero-logo-wrap">
+    <img src="https://media.discordapp.net/attachments/915439911845371905/1495061477122511011/logo_astec.png?ex=69e4e001&is=69e38e81&hm=fc7e7b42c341b373165c9d764a7ba6d123ba587a6d4ef4dee4c0ab97d76f0732&=&format=webp&quality=lossless&width=1335&height=668" alt="LUMINA Fest 2026" class="hero-logo-png"
+         onerror="this.style.display='none';document.getElementById('hero-logo-fb').style.display='block'"/>
+    <div class="hero-logo-text" id="hero-logo-fb" style="display:none">ASTEC</div>
+        <div class="hero-eyebrow">ASTEC 2026 · Al Hikmah Sport, Technology, and Educatio Competition.</div>
+  </div>
+  <p class="hero-tagline">
+    We are looking for the next <b>Astheons</b>.<br>
+    Ini deskripsi
+  </p>
+  <p class="hero-desc">
+    Kompetisi pelajar SMA se jawa timur. Ini deskripsi yap yap yap yapping yap yap yap yappin yap yap yap yap
+  </p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="scrollTo('register')">🌿 Daftar Sekarang</button>
+    <button class="btn-secondary" onclick="scrollTo('categories')">Lihat Kategori &rarr;</button>
+  </div>
+  <div class="hero-stats">
+    <div class="hs-item">
+      <div class="hs-num" data-target="500">0</div>
+      <div class="hs-label">Peserta</div>
+    </div>
+    <div class="hs-item">
+      <div class="hs-num" data-target="12">0</div>
+      <div class="hs-label">Cabang Lomba</div>
+    </div>
+    <div class="hs-item">
+      <div class="hs-num" data-target="3">0</div>
+      <div class="hs-label">Kategori</div>
+    </div>
+    <div class="hs-item">
+      <div class="hs-num" data-target="2026">0</div>
+      <div class="hs-label">Tahun</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-pill"><div class="scroll-bead"></div></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="container">
+    <div class="mission-center reveal">
+      <div class="sec-pill">✦ Tentang Event</div>
+      <div class="divline c"></div>
+      <h2 class="sec-title c">Misi &amp; Visi<br><em>ASTEC 2026</em></h2>
+      <p class="sec-sub c">Yap yap yap yapping blablabla yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap yap.</p>
+    </div>
+    <div class="mission-pillars">
+      <div class="mp-card reveal" style="transition-delay:.1s">
+        <div class="mp-num">Pilar 01</div>
+        <div class="mp-icon-wrap g">🌟</div>
+        <div class="mp-title">Menginspirasi</div>
+        <p class="mp-desc">Ini ceritanya deskripsi yapping yapping yap yap yapyap yap yapyapyap yap yap.</p>
+      </div>
+      <div class="mp-card reveal" style="transition-delay:.2s">
+        <div class="mp-num">Pilar 02</div>
+        <div class="mp-icon-wrap l">🌱</div>
+        <div class="mp-title">Mengembangkan</div>
+        <p class="mp-desc">Ini ceritanya deskripsi yapping yapping yap yap yapyap yap yapyapyap yap yap.</p>
+      </div>
+      <div class="mp-card reveal" style="transition-delay:.3s">
+        <div class="mp-num">Pilar 03</div>
+        <div class="mp-icon-wrap s">🔗</div>
+        <div class="mp-title">Menghubungkan</div>
+        <p class="mp-desc">Membangun jembatan antara pelajar dari berbagai latar belakang. Ini ceritanya deskripsi yapping yapping yap yap yapyap yap yapyapyap yap yap.</p>
+      </div>
+    </div>
+    <div class="mission-values reveal">
+      <div class="values-track" id="valTrack">
+        <div class="val-chip"><span>🌿</span> Integritas</div>
+        <div class="val-chip"><span>💡</span> Inovasi</div>
+        <div class="val-chip"><span>🤝</span> Kolaborasi</div>
+        <div class="val-chip"><span>🌍</span> Inklusivitas</div>
+        <div class="val-chip"><span>🏆</span> Keunggulan</div>
+        <div class="val-chip"><span>🌱</span> Pertumbuhan</div>
+        <div class="val-chip"><span>✨</span> Kreativitas</div>
+        <div class="val-chip"><span>🧠</span> Kecerdasan</div>
+        <div class="val-chip"><span>🌿</span> Integritas</div>
+        <div class="val-chip"><span>💡</span> Inovasi</div>
+        <div class="val-chip"><span>🤝</span> Kolaborasi</div>
+        <div class="val-chip"><span>🌍</span> Inklusivitas</div>
+        <div class="val-chip"><span>🏆</span> Keunggulan</div>
+        <div class="val-chip"><span>🌱</span> Pertumbuhan</div>
+        <div class="val-chip"><span>✨</span> Kreativitas</div>
+        <div class="val-chip"><span>🧠</span> Kecerdasan</div>
+      </div>
+    </div>
+    <div class="mission-quote reveal">
+      <blockquote>"Ini ceritanya quotes blablabla"</blockquote>
+      <cite>- Ketua Pelaksana Asteq 2026</cite>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" class="edu">
+  <div class="cat-blob cat-blob-1" id="catBlob1"></div>
+  <div class="cat-blob cat-blob-2" id="catBlob2"></div>
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:48px">
+      <div class="sec-pill">✦ Cabang Lomba</div>
+      <div class="divline c"></div>
+      <h2 class="sec-title c">Pilih Bidang<br><em>Pilihanmu</em></h2>
+      <p class="sec-sub c">Tiga bidang kompetisi, tentukan dimana bakatmu bersinar</p>
+    </div>
+    <div class="cat-tabs reveal">
+      <button class="cat-tab edu active" id="tab-edu" onclick="switchCat('edu',this)">📚 Edukasi</button>
+      <button class="cat-tab spo" id="tab-spo" onclick="switchCat('spo',this)">⚽ Sport</button>
+      <button class="cat-tab tec" id="tab-tec" onclick="switchCat('tec',this)">🎬 Technology</button>
+    </div>
+
+    <!-- EDUKASI -->
+    <div class="cat-panel active" id="panel-edukasi">
+      <div class="cat-header">
+        <div>
+          <div class="cat-hdr-title">Kategori Edukasi</div>
+          <p class="cat-hdr-desc">Olimpiade akademis dan karya ilmiah.</p>
+        </div>
+        <div class="cat-emoji-wrap">
+          <div class="cat-emoji-big">📚</div>
+          <button class="btn-dl edu-dl" onclick="fakeDownload('Guidebook_Edukasi_ASTEC2026.pdf')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Guidebook
+          </button>
+        </div>
+      </div>
+      <div class="branch-grid">
+
+        <!-- CARD: Olimpiade IPS -->
+        <div class="branch-card reveal" onclick="selBranch(this,'olim-ips')">
+          <div class="branch-check">✓</div>
+          <div class="bc-img-wrap">
+            <!-- Ganti src dengan URL/path gambar kamu -->
+            <img class="bc-img" src="https://media.discordapp.net/attachments/915439911845371905/1495072208836362450/image.png?ex=69e4e9ff&is=69e3987f&hm=4b064b8b720c918f9795b43cf2cd4eb8a1e6d57ed4435d49def3c99faef90a06&=&format=webp&quality=lossless&width=584&height=433" alt="Olimpiade IPS"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="bc-placeholder" style="display:none">
+              <div class="bc-placeholder-icon">🖼</div>
+              <span class="bc-placeholder-txt">Tambahkan Gambar</span>
+            </div>
+          </div>
+          <div class="bc-body">
+            <div class="bc-num">CABANG 01</div>
+            <div class="bc-name">Olimpiade IPS</div>
+            <p class="bc-desc">Sejarah, Geografi, Ekonomi, dan Sosiologi.</p>
+          </div>
+          <div class="bc-hover-label">Pilih Ini →</div>
+        </div>
+
+        <!-- CARD: Olimpiade English -->
+        <div class="branch-card reveal" onclick="selBranch(this,'olim-english')" style="transition-delay:.08s">
+          <div class="branch-check">✓</div>
+          <div class="bc-img-wrap">
+            <img class="bc-img" src="https://media.discordapp.net/attachments/915439911845371905/1495071849598685306/image.png?ex=69e4e9aa&is=69e3982a&hm=93af537766f3436dd1ca58bdf0a8bbbbfbbcf540dfde1eb23b3269d9c461e7c6&=&format=webp&quality=lossless&width=267&height=331" alt="Olimpiade English"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="bc-placeholder" style="display:none">
+              <div class="bc-placeholder-icon">🖼</div>
+              <span class="bc-placeholder-txt">Tambahkan Gambar</span>
+            </div>
+          </div>
+          <div class="bc-body">
+            <div class="bc-num">CABANG 02</div>
+            <div class="bc-name">Olimpiade English</div>
+            <p class="bc-desc">Reading, writing, speaking, dan grammar.</p>
+          </div>
+          <div class="bc-hover-label">Pilih Ini →</div>
+        </div>
+
+        <!-- CARD: KIR -->
+        <div class="branch-card reveal" onclick="selBranch(this,'kir')" style="transition-delay:.16s">
+          <div class="branch-check">✓</div>
+          <div class="bc-img-wrap">
+            <img class="bc-img" src="https://media.discordapp.net/attachments/915439911845371905/1495071796175831260/image.png?ex=69e4e99d&is=69e3981d&hm=fe4eab5e35e4d9bc3115a0e29c574ddfa384cf64d289a44aa1e749aa79948d1b&=&format=webp&quality=lossless&width=599&height=590" alt="KIR"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="bc-placeholder" style="display:none">
+              <div class="bc-placeholder-icon">🖼</div>
+              <span class="bc-placeholder-txt">Tambahkan Gambar</span>
+            </div>
+          </div>
+          <div class="bc-body">
+            <div class="bc-num">CABANG 03</div>
+            <div class="bc-name">KIR</div>
+            <p class="bc-desc">Karya Ilmiah Remaja — riset orisinal dan presentasi.</p>
+          </div>
+          <div class="bc-hover-label">Pilih Ini →</div>
+        </div>
+
+        <!-- CARD: Olimpiade MIPA -->
+        <div class="branch-card reveal" onclick="selBranch(this,'olim-mipa')" style="transition-delay:.24s">
+          <div class="branch-check">✓</div>
+          <div class="bc-img-wrap">
+            <img class="bc-img" src="https://media.discordapp.net/attachments/915439911845371905/1495072774526337165/image.png?ex=69e4ea86&is=69e39906&hm=1962ce4c9ca0cbc7a9c0694b1310f96aca571e3e983df8a1cf441d2e811d3439&=&format=webp&quality=lossless&width=548&height=394" alt="Olimpiade MIPA"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="bc-placeholder" style="display:none">
+              <div class="bc-placeholder-icon">🖼</div>
+              <span class="bc-placeholder-txt">Tambahkan Gambar</span>
+            </div>
+          </div>
+          <div class="bc-body">
+            <div class="bc-num">CABANG 04</div>
+            <div class="bc-name">Olimpiade MIPA</div>
+            <p class="bc-desc">Matematika dan IPA level lanjut.</p>
+          </div>
+          <div class="bc-hover-label">Pilih Ini →</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SPORT -->
+    <div class="cat-panel" id="panel-sport">
+      <div class="cat-header">
+        <div>
+          <div class="cat-hdr-title">Kategori Sport</div>
+          <p class="cat-hdr-desc">Kompetisi olahraga yang menguji stamina, strategi tim.</p>
+        </div>
+        <div class="cat-emoji-wrap">
+          <div class="cat-emoji-big">🏆</div>
+          <button class="btn-dl spo-dl" onclick="fakeDownload('Guidebook_Sport_ASTEC2026.pdf')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Guidebook
+          </button>
+        </div>
+      </div>
+      <div class="branch-grid">
+
+        <!-- CARD: Basket -->
+        <div class="branch-card reveal" onclick="selBranch(this,'basket')">
+          <div class="branch-check">✓</div>
+          <div class="bc-img-wrap">
+            <img class="bc-img" src="https://media.discordapp.net/attachments/915439911845371905/1495073193529049259/image.png?ex=69e4eaea&is=69e3996a&hm=fc9157e371018d9ed58686fc1816e5c48d0e865bb2740f53c57ee107adcc281d&=&format=webp&quality=lossless&width=272&height=286" alt="Basket"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="bc-placeholder" style="display:none">
+              <div class="bc-placeholder-icon">🖼</div>
+              <span class="bc-placeholder-txt">Tambahkan Gambar</span>
+            </div>
+          </div>
+          <div class="bc-body">
+            <div class="bc-num">CABANG 01</div>
+            <div class="bc-name">Basket</div>
+            <p class="bc-desc">Ini deskripsi gatau diisi apa lagi.</p>
+          </div>
+          <div class="bc-hover-label">Pilih Ini →</div>
+        </div>
+
+        <!-- CARD: Mini Soccer -->
+        <div class="branch-card reveal" onclick="selBranch(this,'minsoc')" style="transition-delay:.08s">
+          <div class="branch-check">✓</div>
+          <div class="bc-img-wrap">
+            <img class="bc-img" src="https://media.discordapp.net/attachments/915439911845371905/1495073687769059528/image.png?ex=69e4eb60&is=69e399e0&hm=af6620dec9fe5f04fa9373fc94bd10813365a91fb787fe3fef3d9d9f1db84a82&=&format=webp&quality=lossless&width=290&height=203" alt="Mini Soccer"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="bc-placeholder" style="display:none">
+              <div class="bc-placeholder-icon">🖼</div>
+              <span class="bc-placeholder-txt">Tambahkan Gambar</span>
+            </div>
+          </div>
+          <div class="bc-body">
+            <div class="bc-num">CABANG 02</div>
+            <div class="bc-name">Mini Soccer</div>
+            <p class="bc-desc">Ini deskripsi juga gatau diisi apa.</p>
+          </div>
+          <div class="bc-hover-label">Pilih Ini →</div>
+        </div>
+
+        <!-- CARD: Badminton -->
+        <div class="branch-card reveal" onclick="selBranch(this,'badminton')" style="transition-delay:.16s">
+          <div class="branch-check">✓</div>
+          <div class="bc-img-wrap">
+            <img class="bc-img" src="https://media.discordapp.net/attachments/915439911845371905/1495073439919116389/image.png?ex=69e4eb25&is=69e399a5&hm=eca7af759405cac98d9ebf4358b6f484ae17abb20da25ed7e74a5155debf5b0c&=&format=webp&quality=lossless&width=294&height=293" alt="Badminton"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="bc-placeholder" style="display:none">
+              <div class="bc-placeholder-icon">🖼</div>
+              <span class="bc-placeholder-txt">Tambahkan Gambar</span>
+            </div>
+          </div>
+          <div class="bc-body">
+            <div class="bc-num">CABANG 03</div>
+            <div class="bc-name">Badminton</div>
+            <p class="bc-desc">Ya gitulah pokoknya.</p>
+          </div>
+          <div class="bc-hover-label">Pilih Ini →</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TECH -->
+    <div class="cat-panel" id="panel-tech">
+      <div class="cat-header">
+        <div>
+          <div class="cat-hdr-title">Kategori Technology</div>
+          <p class="cat-hdr-desc">Ini deskripsi juga.</p>
+        </div>
+        <div class="cat-emoji-wrap">
+          <div class="cat-emoji-big">🎬</div>
+          <button class="btn-dl tec-dl" onclick="fakeDownload('Guidebook_Tech_ASTEC2026.pdf')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Guidebook
+          </button>
+        </div>
+      </div>
+      <div class="branch-grid">
+
+        <!-- CARD: Short Film -->
+        <div class="branch-card reveal" onclick="selBranch(this,'short-film')">
+          <div class="branch-check">✓</div>
+          <div class="bc-img-wrap">
+            <img class="bc-img" src="https://media.discordapp.net/attachments/915439911845371905/1495073849274798120/image.png?ex=69e4eb86&is=69e39a06&hm=387678c16962ccc16052c3a9b2796aeff6fede047bc7b78d78764cd0ee58013c&=&format=webp&quality=lossless&width=288&height=280" alt="Short Film"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="bc-placeholder" style="display:none">
+              <div class="bc-placeholder-icon">🖼</div>
+              <span class="bc-placeholder-txt">Tambahkan Gambar</span>
+            </div>
+          </div>
+          <div class="bc-body">
+            <div class="bc-num">CABANG 01</div>
+            <div class="bc-name">Short Film</div>
+            <p class="bc-desc">Deskripsi lagi.</p>
+          </div>
+          <div class="bc-hover-label">Pilih Ini →</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="faq-intro reveal-l">
+        <div class="sec-pill">✦ Pertanyaan Umum</div>
+        <div class="divline"></div>
+        <h2 class="sec-title">Question<br><em>N<br>Answer</em></h2>
+        <p class="sec-sub" style="margin-top:16px">Contact panitia untuk informasi lanjut.</p>
+        <div style="margin-top:28px;display:flex;flex-direction:column;gap:8px">
+          <a href="https://wa.me/6281234567890" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--sage);text-decoration:none;transition:color .3s" onmouseover="this.style.color='var(--moss)'" onmouseout="this.style.color='var(--sage)'">
+            📱 WhatsApp Panitia
+          </a>
+          <a href="mailto:lumina@fest2026.id" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--sky);text-decoration:none">
+            📧 lumina@fest2026.id
+          </a>
+        </div>
+      </div>
+      <div class="faq-list reveal-r">
+        <details class="faq-item">
+          <summary class="faq-q">Ini pertanyaan ceritanya?</summary>
+          <div class="faq-a">Ini jawabannya</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">Berapa jumlah anggota per tim?</summary>
+          <div class="faq-a">Ini jawaban qna.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">Ini juga pertanyaan</summary>
+          <div class="faq-a">Transfer ke rekening BCA 1234-5678-90 a.n. Panitia ASTEC 2026. Sertakan nama ketua tim sebagai keterangan. Bukti transfer diupload di formulir.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">Pertanyaan</summary>
+          <div class="faq-a">Pengumuman peserta yang lolos seleksi administrasi akan diumumkan pada 1 Juli 2026 via WhatsApp dan email yang didaftarkan.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">ya</summary>
+          <div class="faq-a">Ya! Daftar sebelum 1 Juni 2026 dan dapatkan diskon 20% untuk semua kategori. Promo berlaku selama kuota masih tersedia.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">oke</summary>
+          <div class="faq-a">ASTEC 2026 diselenggarakan di Graha Nusantara Convention Hall, Jakarta. Detail teknis dan petunjuk lokasi akan dikirim kepada peserta yang lolos.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORTERS -->
+<section id="supporters">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:8px">
+      <div class="sec-pill" style="margin:0 auto 12px">✦ Didukung Oleh</div>
+      <h2 class="sec-title c" style="font-size:clamp(28px,3.5vw,42px)">Ini ceritanya sponsor &amp; Pendukung</h2>
+    </div>
+    <div class="supporters-track-wrap">
+      <div class="supporters-track">
+        <div class="sup-badge">🏫 Kemdikbud</div>
+        <div class="sup-badge">📰 Prabowo</div>
+        <div class="sup-badge">🎓 ITB</div>
+        <div class="sup-badge">💼 Perusahaan pokoknya</div>
+        <div class="sup-badge">🌿 oke</div>
+        <div class="sup-badge">📡 gitu pokoknya</div>
+        <div class="sup-badge">🏛️ oke</div>
+        <div class="sup-badge">🔭 oke lagi</div>
+        <div class="sup-badge">🏫 Kemdikbud</div>
+        <div class="sup-badge">📰 Prabowo</div>
+        <div class="sup-badge">🎓 ITB</div>
+        <div class="sup-badge">💼 Perusahaan pokoknya</div>
+        <div class="sup-badge">🌿 Oke</div>
+        <div class="sup-badge">📡 gitu pokoknya</div>
+        <div class="sup-badge">🏛️ oke</div>
+        <div class="sup-badge">🔭 oke lagi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<section id="register">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:56px">
+      <div class="sec-pill">✦ Pendaftaran</div>
+      <div class="divline"></div>
+      <h2 class="sec-title">Daftarkan<br><em>Timmu</em></h2>
+      <p class="sec-sub">Isi formulir dengan lengkap dan benar.</p>
+    </div>
+    <div class="reg-layout">
+      <div class="reg-card reveal">
+        <div class="s-dots" id="sDots">
+          <div class="s-dot cur" id="sd0"></div>
+          <div class="s-dot" id="sd1"></div>
+          <div class="s-dot" id="sd2"></div>
+        </div>
+        <!-- STEP 0 -->
+        <div class="form-step active" id="fs0">
+          <div class="stp-title">Informasi Sekolah</div>
+          <div class="stp-sub">Langkah 1 / 3 — Asal sekolah &amp; pilihan lomba</div>
+          <div class="fg-grid">
+            <div class="fg">
+              <label>Asal Sekolah *</label>
+              <input type="text" id="f-skl" placeholder="Isi asal SMA" required/>
+            </div>
+            <div class="fg">
+              <label>Kategori Lomba *</label>
+              <div class="select-wrap">
+                <select id="f-kat" onchange="fillBranches()" required>
+                  <option value="" disabled selected>Pilih kategori</option>
+                  <option value="edukasi">📚 Edukasi</option>
+                  <option value="sport">⚽ Sport</option>
+                  <option value="tech">🎬 Technology</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg">
+              <label>Cabang Lomba *</label>
+              <div class="select-wrap">
+                <select id="f-cab" required>
+                  <option value="" disabled selected>Pilih kategori dulu</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="form-nav">
+            <div></div>
+            <button class="btn-nxt" onclick="goStep(1)">Lanjut: Data Tim &rarr;</button>
+          </div>
+        </div>
+        <!-- STEP 1 -->
+        <div class="form-step" id="fs1">
+          <div class="stp-title">Identitas Anggota</div>
+          <div class="stp-sub">Langkah 2 / 3 — Data diri peserta</div>
+          <div class="mem-block">
+            <div class="mem-tag chief">👑 Anggota 1 — Ketua Tim</div>
+            <div class="fg-grid two">
+              <div class="fg"><label>Nama Lengkap *</label><input type="text" id="n1" placeholder="Sesuai kartu pelajar" required/></div>
+              <div class="fg"><label>No. Telepon *</label><input type="tel" id="p1" placeholder="08xxxxxxxxxx" required/></div>
+            </div>
+            <div class="fg" style="margin-top:12px">
+              <label>Kartu Pelajar *</label>
+              <div class="upl-zone" id="uz1" onclick="trigUp('up1')">
+                <input type="file" id="up1" accept="image/*,.pdf" onchange="upFile(this,'uz1')"/>
+                <div class="upl-icon">📎</div>
+                <div class="upl-txt">Klik untuk upload (JPG/PNG/PDF)</div>
+                <div class="upl-name" id="uz1-n"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mem-block">
+            <div class="mem-tag member">👤 Anggota 2 <span style="font-weight:400;opacity:.6">(opsional)</span></div>
+            <div class="fg-grid two">
+              <div class="fg"><label>Nama Lengkap</label><input type="text" id="n2" placeholder="Kosongkan jika individu"/></div>
+              <div class="fg"><label>No. Telepon</label><input type="tel" id="p2" placeholder="08xxxxxxxxxx"/></div>
+            </div>
+            <div class="fg" style="margin-top:12px">
+              <label>Kartu Pelajar</label>
+              <div class="upl-zone" id="uz2" onclick="trigUp('up2')">
+                <input type="file" id="up2" accept="image/*,.pdf" onchange="upFile(this,'uz2')"/>
+                <div class="upl-icon">📎</div>
+                <div class="upl-txt">Klik untuk upload (JPG/PNG/PDF)</div>
+                <div class="upl-name" id="uz2-n"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mem-block">
+            <div class="mem-tag member">👤 Anggota 3 <span style="font-weight:400;opacity:.6">(opsional)</span></div>
+            <div class="fg-grid two">
+              <div class="fg"><label>Nama Lengkap</label><input type="text" id="n3" placeholder="Kosongkan jika tidak ada"/></div>
+              <div class="fg"><label>No. Telepon</label><input type="tel" id="p3" placeholder="08xxxxxxxxxx"/></div>
+            </div>
+            <div class="fg" style="margin-top:12px">
+              <label>Kartu Pelajar</label>
+              <div class="upl-zone" id="uz3" onclick="trigUp('up3')">
+                <input type="file" id="up3" accept="image/*,.pdf" onchange="upFile(this,'uz3')"/>
+                <div class="upl-icon">📎</div>
+                <div class="upl-txt">Klik untuk upload (JPG/PNG/PDF)</div>
+                <div class="upl-name" id="uz3-n"></div>
+              </div>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-back" onclick="goStep(0)">← Kembali</button>
+            <button class="btn-nxt" onclick="goStep(2)">Lanjut: Guru &amp; Bayar &rarr;</button>
+          </div>
+        </div>
+        <!-- STEP 2 -->
+        <div class="form-step" id="fs2">
+          <div class="stp-title">Guru &amp; Pembayaran</div>
+          <div class="stp-sub">Langkah 3 / 3 — Hampir selesai!</div>
+          <div class="mem-block">
+            <div class="mem-tag guru">👨‍🏫 Guru Pembimbing</div>
+            <div class="fg-grid two">
+              <div class="fg"><label>Nama Guru *</label><input type="text" id="gn" placeholder="Nama lengkap" required/></div>
+              <div class="fg"><label>No. Telepon Guru *</label><input type="tel" id="gp" placeholder="08xxxxxxxxxx" required/></div>
+            </div>
+            <div class="fg" style="margin-top:12px">
+              <label>Kartu Identitas Guru *</label>
+              <div class="upl-zone" id="uzg" onclick="trigUp('upg')">
+                <input type="file" id="upg" accept="image/*,.pdf" onchange="upFile(this,'uzg')"/>
+                <div class="upl-icon">🪪</div>
+                <div class="upl-txt">Upload KTP/NIP guru (JPG/PNG/PDF)</div>
+                <div class="upl-name" id="uzg-n"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mem-block" style="border-color:rgba(242,225,86,.4)">
+            <div class="mem-tag payment">💳 Bukti Pembayaran</div>
+            <div style="background:rgba(242,225,86,.1);border:1px solid rgba(242,225,86,.3);border-radius:10px;padding:14px;margin-bottom:14px;font-size:13px;color:var(--text2);line-height:1.9">
+              Transfer ke: <b style="font-family:var(--ff-display);font-size:19px;color:var(--sage)">BCA 1234-5678-90</b><br>
+              a.n. <b>PANITIA ASTEC 2026</b><br>
+              <span style="color:var(--muted2);font-size:12px">Cantumkan nama ketua tim sebagai keterangan.</span>
+            </div>
+            <div class="fg">
+              <label>Upload Bukti Transfer *</label>
+              <div class="upl-zone" id="uzb" onclick="trigUp('upb')">
+                <input type="file" id="upb" accept="image/*,.pdf" onchange="upFile(this,'uzb')"/>
+                <div class="upl-icon">🧾</div>
+                <div class="upl-txt">Screenshot/foto bukti transfer</div>
+                <div class="upl-name" id="uzb-n"></div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;margin:16px 0;font-size:13px;color:var(--muted)">
+            <input type="checkbox" id="chk" style="width:18px;height:18px;accent-color:var(--sage);margin-top:2px;flex-shrink:0"/>
+            <label for="chk">Saya menyatakan data yang saya isi benar dan setuju dengan <a href="#" style="color:var(--sage)">syarat &amp; ketentuan</a> ASTEC 2026.</label>
+          </div>
+          <div class="form-nav">
+            <button class="btn-back" onclick="goStep(1)">← Kembali</button>
+            <button class="btn-nxt" id="submitBtn" onclick="doSubmit()" style="background:var(--sage)">✓ Submit Pendaftaran</button>
+          </div>
+        </div>
+        <!-- SUCCESS -->
+        <div class="success-panel" id="successPnl">
+          <div class="success-emoji">🎉</div>
+          <h3>Pendaftaran Berhasil!</h3>
+          <p>Terima kasih telah mendaftar di ASTEC 2026. Panitia akan menghubungi kamu via WhatsApp dalam 1×24 jam untuk konfirmasi.</p>
+          <button class="btn-primary" onclick="resetReg()" style="margin-top:8px">Daftar Lagi</button>
+        </div>
+      </div>
+      <!-- SIDEBAR -->
+      <div class="reg-sidebar reveal-r">
+        <div class="sb-card">
+          <h4>Biaya Pendaftaran</h4>
+          <div class="fee-row"><span>Olimpiade IPS / English / MIPA</span><span>Rp 75.000</span></div>
+          <div class="fee-row"><span>KIR (per tim)</span><span>Rp 100.000</span></div>
+          <div class="fee-row"><span>Basket / Mini Soccer</span><span>Rp 200.000</span></div>
+          <div class="fee-row"><span>Badminton (per pasangan)</span><span>Rp 80.000</span></div>
+          <div class="fee-row"><span>Short Film (per tim)</span><span>Rp 150.000</span></div>
+          <div style="font-size:12px;color:var(--sage);background:rgba(88,124,100,.1);border-radius:8px;padding:8px 12px;margin-top:12px">
+            🌿 Early bird s/d 1 Juni 2026 — diskon 20%
+          </div>
+        </div>
+        <div class="sb-card">
+          <h4>Timeline Acara</h4>
+          <div class="tl-row"><div class="tl-pip on"></div><div><b>1 Mei – 20 Juni</b>Periode Pendaftaran</div></div>
+          <div class="tl-row"><div class="tl-pip"></div><div><b>1 Juli 2026</b>Pengumuman Peserta</div></div>
+          <div class="tl-row"><div class="tl-pip"></div><div><b>15 – 18 Juli</b>Babak Penyisihan</div></div>
+          <div class="tl-row"><div class="tl-pip"></div><div><b>20 – 22 Juli</b>Grand Final &amp; Gala</div></div>
+        </div>
+        <div class="sb-card">
+          <h4>Kontak Panitia</h4>
+          <div style="font-size:14px;color:var(--muted);line-height:2">
+            📱 <a href="https://wa.me/6281234567890" style="color:var(--sage);font-weight:600">0812-3456-7890</a><br>
+            📧 <a href="mailto:lumina@fest2026.id" style="color:var(--sky)">lumina@fest2026.id</a><br>
+            ⏰ Sen–Jum, 09.00–17.00 WIB
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="ft-logo">ASTEC<span>.</span></div>
+      <p class="ft-desc">Ini deskripsi lagi ceritanya</p>
+    </div>
+    <div>
+      <div class="ft-h">Navigasi</div>
+      <div class="ft-links">
+        <a href="#hero">Beranda</a>
+        <a href="#mission">Misi &amp; Visi</a>
+        <a href="#categories">Kategori Lomba</a>
+        <a href="#faq">FAQ</a>
+        <a href="#register">Pendaftaran</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-h">Kontak</div>
+      <div class="ft-links">
+        <a href="https://wa.me/6281234567890">📱 WhatsApp</a>
+        <a href="mailto:lumina@fest2026.id">📧 Email</a>
+        <a href="#">📸 Instagram</a>
+        <a href="#">🐦 Twitter/X</a>
+      </div>
+    </div>
+  </div>
+  <div class="ft-copy">© 2026 ASTEC.</div>
+</footer>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.querySelectorAll('button,a,.branch-card,.upl-zone,select,.cat-tab').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='52px';ring.style.height='52px';ring.style.borderColor='var(--sage)';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='var(--sage-l)';});
+});
+
+/* CONSTELLATION */
+(function buildConst(){
+  const wrap=document.getElementById('hero'),frag=document.createDocumentFragment();
+  for(let i=0;i<22;i++){
+    const d=document.createElement('div');d.className='hero-dot';
+    const s=Math.random()*5+2;
+    d.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${Math.random()*3+2}s;animation-delay:${Math.random()*4}s`;
+    frag.appendChild(d);
+  }
+  wrap.appendChild(frag);
+})();
+
+/* CANVAS ORBS */
+(function initOrbs(){
+  const c=document.getElementById('hero-orbs');const ctx=c.getContext('2d');
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}
+  resize();window.addEventListener('resize',resize);
+  const orbs=[
+    {x:.15,y:.3,r:180,col:'rgba(218,226,152,',s:.0003,ph:0},
+    {x:.8,y:.2,r:220,col:'rgba(154,183,238,',s:.0004,ph:1},
+    {x:.5,y:.8,r:150,col:'rgba(249,183,55,',s:.0005,ph:2},
+    {x:.9,y:.7,r:130,col:'rgba(88,124,100,',s:.0003,ph:.5},
+  ];
+  let t=0;
+  function draw(){t++;ctx.clearRect(0,0,c.width,c.height);
+    orbs.forEach(o=>{
+      const pulse=Math.sin(t*o.s*100+o.ph)*0.04+0.07;
+      const grad=ctx.createRadialGradient(o.x*c.width,o.y*c.height,0,o.x*c.width,o.y*c.height,o.r);
+      grad.addColorStop(0,o.col+pulse+')');grad.addColorStop(1,o.col+'0)');
+      ctx.beginPath();ctx.arc(o.x*c.width,o.y*c.height,o.r,0,Math.PI*2);ctx.fillStyle=grad;ctx.fill();
+    });requestAnimationFrame(draw);
+  }draw();
+})();
+
+/* NAV */
+window.addEventListener('scroll',()=>{document.getElementById('main-nav').classList.toggle('solid',scrollY>60);});
+function scrollTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+/* COUNTERS */
+const ctrObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-target]').forEach(el=>{
+        const tgt=+el.dataset.target,dur=1600,step=16,inc=tgt/(dur/step);let cur=0;
+        const t=setInterval(()=>{cur+=inc;if(cur>=tgt){cur=tgt;clearInterval(t)}el.textContent=Math.floor(cur).toLocaleString();},step);
+      });ctrObs.unobserve(e.target);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('.hero-stats').forEach(el=>ctrObs.observe(el));
+
+/* SCROLL REVEAL */
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('v'),+(e.target.style.transitionDelay||'0')*1000);
+      ro.unobserve(e.target);
+    }
+  });
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>ro.observe(el));
+
+/* CATEGORY SWITCH */
+const catData={
+  edu:{blob1:'rgba(218,226,152,0.5)',blob2:'rgba(88,124,100,0.35)'},
+  spo:{blob1:'rgba(154,183,238,0.5)',blob2:'rgba(30,63,110,0.25)'},
+  tec:{blob1:'rgba(249,183,55,0.45)',blob2:'rgba(242,225,86,0.3)'},
+};
+function switchCat(cat,btn){
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.cat-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+{edu:'edukasi',spo:'sport',tec:'tech'}[cat]).classList.add('active');
+  const sec=document.getElementById('categories');sec.className='';sec.id='categories';sec.classList.add(cat);
+  const d=catData[cat];
+  document.getElementById('catBlob1').style.background=d.blob1;
+  document.getElementById('catBlob2').style.background=d.blob2;
+  document.querySelectorAll('#categories .reveal').forEach(el=>{if(!el.classList.contains('v'))ro.observe(el);});
+}
+
+/* BRANCH SELECT */
+function selBranch(el,id){
+  const panel=el.closest('.cat-panel');
+  panel.querySelectorAll('.branch-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  const sel=document.getElementById('f-cab');
+  for(let o of sel.options){if(o.value===id){sel.value=id;break}}
+}
+
+/* FORM BRANCHES */
+const brMap={
+  edukasi:[{v:'olim-ips',l:'Olimpiade IPS'},{v:'olim-english',l:'Olimpiade English'},{v:'kir',l:'KIR'},{v:'olim-mipa',l:'Olimpiade MIPA'}],
+  sport:[{v:'basket',l:'Basket'},{v:'minsoc',l:'Mini Soccer'},{v:'badminton',l:'Badminton'}],
+  tech:[{v:'short-film',l:'Short Film'}],
+};
+function fillBranches(){
+  const kat=document.getElementById('f-kat').value,sel=document.getElementById('f-cab');
+  sel.innerHTML='<option value="" disabled selected>Pilih cabang lomba</option>';
+  (brMap[kat]||[]).forEach(b=>{const o=document.createElement('option');o.value=b.v;o.textContent=b.l;sel.appendChild(o)});
+  sel.style.animation='none';sel.offsetHeight;sel.style.animation='select-pop .4s var(--ease)';
+}
+
+/* FORM STEPS */
+let step=0;
+function goStep(n){
+  if(n>step){
+    const reqs=document.querySelectorAll(`#fs${step} [required]`);
+    for(const f of reqs){
+      if(!f.value.trim()){
+        f.focus();f.style.borderColor='#c0392b';f.style.boxShadow='0 0 0 3px rgba(192,57,43,.15)';
+        setTimeout(()=>{f.style.borderColor='';f.style.boxShadow=''},2000);return;
+      }
+    }
+  }
+  document.getElementById('fs'+step).classList.remove('active');step=n;
+  document.getElementById('fs'+n).classList.add('active');updDots();
+}
+function updDots(){
+  for(let i=0;i<3;i++){
+    const d=document.getElementById('sd'+i);d.className='s-dot';
+    if(i<step)d.classList.add('done');else if(i===step)d.classList.add('cur');
+  }
+}
+
+/* UPLOAD */
+function trigUp(id){document.getElementById(id).click()}
+function upFile(inp,zid){
+  const z=document.getElementById(zid),n=document.getElementById(zid+'-n');
+  if(inp.files[0]){z.classList.add('has-file');n.textContent='✓ '+inp.files[0].name}
+}
+
+/* SUBMIT */
+function doSubmit(){
+  const chk=document.getElementById('chk');
+  if(!chk.checked){chk.parentElement.style.color='#c0392b';setTimeout(()=>{chk.parentElement.style.color=''},2000);return;}
+  const btn=document.getElementById('submitBtn');btn.textContent='⏳ Mengirim…';btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('fs2').classList.remove('active');
+    document.getElementById('successPnl').classList.add('show');
+    document.querySelectorAll('.s-dot').forEach(d=>{d.className='s-dot done'});
+  },1500);
+}
+function resetReg(){
+  step=0;document.getElementById('successPnl').classList.remove('show');
+  document.querySelectorAll('.form-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('fs0').classList.add('active');
+  document.querySelectorAll('.upl-zone').forEach(z=>z.classList.remove('has-file'));
+  document.querySelectorAll('[id$="-n"]').forEach(n=>{n.textContent=''});
+  updDots();const btn=document.getElementById('submitBtn');btn.textContent='✓ Submit Pendaftaran';btn.disabled=false;
+}
+
+/* DOWNLOAD */
+function fakeDownload(name){
+  const blob=new Blob(['ASTEC 2026 Guidebook\n'+name+'\nContent akan tersedia setelah finalisasi panitia.'],{type:'application/pdf'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);
+}
+
+/* RIPPLE */
+document.querySelectorAll('.btn-primary,.btn-nxt,.btn-dl').forEach(btn=>{
+  btn.addEventListener('click',function(e){
+    const r=document.createElement('span'),rect=this.getBoundingClientRect(),sz=Math.max(rect.width,rect.height)*2;
+    r.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;left:${e.clientX-rect.left-sz/2}px;top:${e.clientY-rect.top-sz/2}px;background:rgba(255,255,255,.22);border-radius:50%;transform:scale(0);animation:rpl .55s ease-out forwards;pointer-events:none`;
+    this.style.overflow='hidden';this.style.position='relative';this.appendChild(r);setTimeout(()=>r.remove(),600);
+  });
+});
+const rplSty=document.createElement('style');rplSty.textContent='@keyframes rpl{to{transform:scale(1);opacity:0}}';document.head.appendChild(rplSty);
+
+/* PARALLAX */
+window.addEventListener('scroll',()=>{
+  const y=scrollY;
+  const el=document.querySelector('.hero-logo-png,.hero-logo-text');
+  if(el)el.style.transform=`scale(${1-y*.0002}) translateY(${y*.18}px)`;
+  document.querySelectorAll('.hero-ring').forEach((r,i)=>{r.style.transform=`translate(-50%,-50%) translateY(${y*(i+1)*.06}px)`;});
+});
+
+/* INIT BLOBS */
+document.getElementById('catBlob1').style.background='rgba(218,226,152,0.5)';
+document.getElementById('catBlob2').style.background='rgba(88,124,100,0.3)';
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
